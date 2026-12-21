@@ -16,7 +16,7 @@ function search() {
   $('header nav').append(trigger);
   const field = panel.querySelector('input');
   const pages = [
-    ['Home','index.html'], ['CTF writeups','ctf-list.html'],
+    ['Home','index.html'], ['NAVI · Enter the Wired','navi.html'], ['CTF writeups','ctf-list.html'],
     ['BillingV2 · TryHackMe / Easy Linux','ctf1.html'],
     ['About Wakura','about.html'], ['Hardware','hardware.html'],
     ['/etc · Directory','dir.html'], ['Wired Login · Memory · Local notebook','login.html'],
@@ -58,30 +58,6 @@ function search() {
     event.preventDefault();
     trigger.click();
   });
-}
-
-function background(video) {
-  const button = $('#motion');
-  button.hidden = false;
-  function reset() {
-    video.pause();
-    video.hidden = true;
-    document.body.classList.remove('night');
-    button.textContent = 'Enter the Wired';
-  }
-  video.onerror = () => {
-    reset();
-    button.textContent = 'Video unavailable';
-    button.disabled = true;
-  };
-  button.onclick = () => {
-    if (!video.hidden) return reset();
-    video.hidden = false;
-    document.body.classList.add('night');
-    button.textContent = 'Pause / Disconnect';
-    video.play().catch(() => { if (!video.error) reset(); });
-  };
-  window.addEventListener('pagehide', reset);
 }
 
 function radio(dial) {
@@ -134,6 +110,7 @@ function radio(dial) {
   document.addEventListener('visibilitychange', () => { if (document.hidden) stop(); });
 }
 
-search();
-if ($('video')) background($('video'));
+if (window.self !== window.top && new URLSearchParams(location.search).has('desktop')) {
+  document.body.classList.add('embedded');
+} else search();
 if ($('#dial')) radio($('#dial'));
