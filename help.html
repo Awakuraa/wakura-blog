@@ -1,145 +1,24 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>⌈ Help ⌋</title>
-  <link rel="icon" href="/favicon_64px.png">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-      background-color: #111;
-      color: #eee;
-      font-family: monospace;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-
-    .container {
-      max-width: 800px;
-      padding: 20px;
-    }
-
-    .frame-top, .frame-bottom {
-      font-size: 2rem;
-      animation: blink 1.2s steps(1) infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    h1 {
-      margin: 20px 0;
-      line-height: 1.5;
-    }
-
-    .ascii {
-      font-size: 1.5rem;
-      margin: 10px 0;
-    }
-
-    .sad {
-      margin: 30px 0 50px;
-      font-style: italic;
-      color: #888;
-    }
-
-    .nav a {
-      color: #ccc;
-      text-decoration: none;
-      margin: 0 10px;
-    }
-
-    .nav a:hover {
-      color: #ff5c5c;
-    }
-
-    .footer {
-      margin-top: 40px;
-      font-size: 0.8rem;
-      color: #666;
-    }
-
-    img.logo {
-      width: 100px;
-      margin: 20px 0;
-      filter: grayscale(100%) brightness(0.8);
-    }
-
-    .help-content {
-      margin-top: 30px;
-      font-size: 1.2rem;
-      color: #bbb;
-      line-height: 1.6;
-    }
-
-    .help-content a {
-      color: #ff5c5c;
-      text-decoration: underline;
-    }
-
-    .help-content a:hover {
-      color: #ff5c5c;
-      text-shadow: 0 0 2px #ff5c5c;
-    }
-
-    .return-btn {
-      display: inline-block;
-      margin-top: 20px;
-      padding: 10px 20px;
-      background-color: transparent;
-      color: #ccc;
-      border: 2px solid #ccc;
-      text-decoration: none;
-      font-size: 1rem;
-      cursor: pointer;
-      font-family: monospace;
-    }
-
-    .return-btn:hover {
-      background-color: #ff5c5c;
-      color: #111;
-    }
-
-    .return-btn:active {
-      background-color: #ff3333;
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Help · Wakura</title>
+<link rel="icon" href="signal.svg">
+<link rel="stylesheet" href="wired.css">
 </head>
 <body>
-  <div class="container">
-    <div class="frame-top">ls -h |</div>
-
-    <h1>⌈ Help ⌋</h1>
-
-    <div class="ascii">║▒░ ║▒░ ♫ ░▒║ ░▒║</div>
-
-    <div class="help-content">
-      <p>Welcome to the Help page of the Wired Sound universe. Here's a quick guide to navigate through this digital space:</p>
-
-      <ul>
-        <li><strong>Wired/Login:</strong> Access your wired account to enter your digital dimension.</li>
-        <li><strong>About Me:</strong> Learn more about the mind behind this space, me, Wakura!</li>
-        <li><strong>Dir/etc:</strong> Explore various files and digital artifacts that make up this place.</li>      </ul>
-
-      <p>If you're stuck somewhere or need further assistance, don't hesitate to <a href="/contact.html">reach out</a> or explore more!</p>
-    </div>
-
-    <a href="index.html" class="return-btn">Return to the void</a>
-
-    <div class="footer">
-      <p>Copyright © A.Wakura 2025</p>
-      <p><a href="mailto:wakura@protonmail.com">wakura@protonmail.com</a></p>
-      <div class="frame-bottom">⌊ ⌋</div>
-    </div>
-  </div>
+<header>
+<a class="brand" href="index.html"><span>⟢</span> wakura / wired</a>
+<nav><a href="ctf-list.html">Writeups</a>
+<a href="about.html">About</a>
+<a href="hardware.html">Hardware</a>
+<a href="dir.html">/etc</a>
+<a href="login.html">Wired Login</a></nav>
+</header>
+<main class="">
+<h1>Help<em>.</em></h1><p>Start with the <a href="ctf-list.html">CTF archive</a> or meet <a href="about.html">Wakura</a>.</p><p><a href="dir.html">/etc</a> is a snapshot of Linux configuration paths. <a href="hardware.html">Hardware</a> lists my setup.</p><p><a href="login.html">Wired Login</a> is a puzzle. Enter the first word of the page title. No account needed.</p><p>The video can be paused on the home page. Reduced motion keeps it still by default.</p>
+</main>
+<footer><a href="make%20me%20sad.html">[ The Void ]</a><a href="help.html">Help</a><a href="mailto:wakura@protonmail.com">wakura@protonmail.com</a><small>© A.Wakura</small></footer>
 </body>
 </html>

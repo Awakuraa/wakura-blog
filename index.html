@@ -1,175 +1,53 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <title>⌈ Wired Sound for Wired People ⌋</title>
-  <link rel="icon" href="/favicon_64px.png">
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-    }
-
-    html, body {
-      height: 100%;
-      background-color: #11111100;
-      color: #eee;
-      font-family: monospace;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Video background */
-    #background-video {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100vw;
-      height: 100vh;
-      object-fit: cover;
-      z-index: -1;
-      filter: brightness(0.5) contrast(1.2) saturate(1.2); /* Moins sombre */
-    }
-
-    .container {
-      max-width: 800px;
-      padding: 20px;
-      z-index: 1;
-    }
-
-    .frame-top, .frame-bottom {
-      font-size: 2rem;
-      animation: blink 1.2s steps(1) infinite;
-    }
-
-    @keyframes blink {
-      50% { opacity: 0; }
-    }
-
-    h1 {
-      margin: 20px 0;
-      line-height: 1.5;
-    }
-
-    .ascii {
-      font-size: 1.5rem;
-      margin: 10px 0;
-    }
-
-    .sad {
-      margin: 30px 0 50px;
-      font-style: italic;
-      color: #888;
-    }
-
-    .nav a {
-      color: #ccc;
-      text-decoration: none;
-      margin: 0 10px;
-    }
-
-    .nav a:hover {
-      color: #ff5c5c;
-    }
-
-    .footer {
-      margin-top: 40px;
-      font-size: 0.8rem;
-      color: #666;
-    }
-
-    img.logo {
-      width: 100px;
-      margin: 20px 0;
-      filter: grayscale(100%) brightness(0.8);
-    }
-
-    .invisible {
-      margin-top: 20px;
-      color: #444;
-    }
-
-    .invisible a {
-      color: #777;
-      text-decoration: underline;
-    }
-
-    a {
-      color: #ccc;
-      text-decoration: none;
-      font-family: monospace;
-    }
-
-    a:hover {
-      color: #ff5c5c;
-      text-shadow: 0 0 2px #ff5c5c;
-    }
-
-    @media screen and (max-width: 600px) {
-      .container {
-        padding: 10px;
-      }
-
-      h1 {
-        font-size: 1.2rem;
-      }
-
-      .ascii {
-        font-size: 1.2rem;
-      }
-
-      .nav {
-        font-size: 0.8rem;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CTF notebook · Wakura</title>
+<link rel="icon" href="signal.svg">
+<link rel="stylesheet" href="wired.css">
 </head>
 <body>
-
-  <!-- 🎥 Video Background -->
-  <video id="background-video" autoplay loop muted playsinline>
-    <source src="wired.mp4" type="video/mp4">
-    Your browser does not support the video tag.
-  </video>
-
-  <!-- 💻 Main Content -->
-  <div class="container">
-    <div class="frame-top">ls -l |</div>
-
-    <h1>
-      ⌈ my capture the <br>
-         flag blog ⌋<br>
-    </h1>
-
-    <div class="ascii">║▒░ ║▒░ ♫ ░▒║ ░▒║</div>
-
-    <h6><a href="make me sad.html">[The void]</a></h6>
-
-    <img class="logo" src="64356843.png" alt="logo">
-
-    <div class="nav">
-      <a href="about.html">About Me</a> ︱
-      <a href="login.html">Wired/Login</a> ︱
-      <a href="help.html">Help</a> ︱
-      <a href="dir.html">Dir/etc</a> ︱
-      <a href="hardware.html">Hardware</a> ︱
-    </div>
-
-    <div class="invisible">
-      You are invisible.<br>
-      <a href="ctf-list.html">[Go visible]</a>
-    </div>
-
-    <div class="footer">
-      <p>Copyright © A.Wakura 2025</p>
-      <p><a href="mailto:wakura@protonmail.com">wakura.a@protonmail.com</a></p>
-      <div class="frame-bottom">⌊ ⌋</div>
-    </div>
-  </div>
+<header>
+<a class="brand" href="index.html"><span>⟢</span> wakura / wired</a>
+<nav><a href="ctf-list.html">Writeups</a>
+<a href="about.html">About</a>
+<a href="hardware.html">Hardware</a>
+<a href="dir.html">/etc</a>
+<a href="login.html">Wired Login</a></nav>
+</header>
+<main class="home">
+<section class="hero">
+<video muted playsinline loop preload="none" aria-hidden="true" src="wired.mp4"></video>
+<svg viewBox="0 0 1100 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
+<circle cx="837" cy="228" r="151" fill="#ed163b" opacity=".52"/>
+<g transform="rotate(6 820 350)" fill="#110d13" stroke="#110d13">
+<path d="M804 99h10l8 550h-26zM722 132h180v7H722zM741 166h137v6H741zM773 226h75v79h-75z"/>
+<path stroke-width="8" d="M733 116v19m43-19v19m66-19v19m48-19v19m-138 16v18m110-18v18"/>
+<path fill="none" stroke-width="3" d="M-50 -40Q430 240 733 116Q971 170 1200 -20M0 10Q490 280 776 116Q960 240 1200 80M-50 150Q370 310 752 151Q965 90 1200 5M0 270Q490 420 862 151Q980 50 1200 35M0 460Q460 450 810 260Q1000 338 1200 230M810 260Q1010 365 1200 238M810 170L1090 650"/>
+</g></svg>
+<small>Layer 01 &nbsp; / &nbsp; Capture the flag</small>
+<h1>wakura<em>.</em></h1>
+<p>Between the code and the void, I take notes.</p>
+<a class="cta" href="ctf-list.html">Read writeups &nbsp; →</a>
+<b class="vertical" lang="ja">接続されている</b>
+<button hidden id="motion">Play video</button>
+</section>
+<a class="row" href="ctf1.html"><small>TryHackMe / Linux / Easy</small><strong>BillingV2</strong><time datetime="2025-04-15">15 Apr 2025</time><em>↗</em></a>
+<script>
+const video = document.querySelector('video');
+const toggle = document.querySelector('#motion');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+toggle.hidden = false;
+function play() { video.play().catch(() => { toggle.hidden = !!video.error; }); }
+video.onplaying = () => toggle.textContent = 'Ⅱ Pause video';
+video.onpause = () => toggle.textContent = 'Play video';
+video.onerror = () => toggle.hidden = true;
+toggle.onclick = () => video.paused ? play() : video.pause();
+reduced.onchange = () => { if (reduced.matches) video.pause(); };
+if (!reduced.matches && !navigator.connection?.saveData) play();
+</script>
+</main>
+<footer><a href="make%20me%20sad.html">[ The Void ]</a><a href="help.html">Help</a><a href="mailto:wakura@protonmail.com">wakura@protonmail.com</a><small>© A.Wakura</small></footer>
 </body>
 </html>
