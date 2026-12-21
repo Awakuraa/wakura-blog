@@ -1,13 +1,6 @@
 'use strict';
 
 const $ = selector => document.querySelector(selector);
-function preference(key, value) {
-  try {
-    if (value !== undefined) localStorage.setItem('wakura.' + key, value);
-    return localStorage.getItem('wakura.' + key);
-  } catch { return null; }
-}
-
 function search() {
   const panel = document.createElement('dialog');
   if (!panel.showModal) return;
@@ -65,22 +58,27 @@ function search() {
 }
 
 function background(video) {
-  const toggle = $('#motion');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  toggle.hidden = false;
-  function play() {
-    video.play().catch(() => { toggle.hidden = !!video.error; });
+  const button = $('#motion');
+  button.hidden = false;
+  function reset() {
+    video.pause();
+    video.hidden = true;
+    document.body.classList.remove('night');
+    button.textContent = 'Enter the Wired';
   }
-  video.onplaying = () => toggle.textContent = 'Ⅱ Pause video';
-  video.onpause = () => toggle.textContent = 'Play video';
-  video.onerror = () => toggle.hidden = true;
-  toggle.onclick = () => {
-    preference('video', video.paused ? 'play' : 'pause');
-    if (video.paused) play();
-    else video.pause();
+  video.onerror = () => {
+    reset();
+    button.textContent = 'Video unavailable';
+    button.disabled = true;
   };
-  reduced.onchange = () => { if (reduced.matches) video.pause(); };
-  if (!reduced.matches && !navigator.connection?.saveData && preference('video') !== 'pause') play();
+  button.onclick = () => {
+    if (!video.hidden) return reset();
+    video.hidden = false;
+    document.body.classList.add('night');
+    button.textContent = 'Pause / Disconnect';
+    video.play().catch(() => { if (!video.error) reset(); });
+  };
+  window.addEventListener('pagehide', reset);
 }
 
 function radio(dial) {
