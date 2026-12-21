@@ -85,6 +85,9 @@ function raise(w) {
     other.inert=short.matches && w!==other;
   }
   $('#current span').textContent=w ? apps[w.dataset.app][0].split(' ')[0] : 'Workspace';
+  $('#current use').setAttribute('href','#'+(w?apps[w.dataset.app][1]:'folder'));
+  $('#current').dataset.open=w?w.dataset.app:'workspace';
+  $('#current').title=w?'Minimize '+apps[w.dataset.app][0]:'Workspace Manager';
   if(w && short.matches) w.task.scrollIntoView({block:'nearest',inline:'nearest'});
 }
 function minimize(w,close=false) {
@@ -136,7 +139,7 @@ function launch(id) {
     window.open(path+'?v=navi1','_blank','noopener,noreferrer');
     return;
   }
-  if(openApps.has(id)) {raise(openApps.get(id));return;}
+  if(openApps.has(id)) {const existing=openApps.get(id);raise(existing);existing.querySelector(".console input")?.focus();return;}
   const w=document.createElement('section');
   w.className='win';
   w.dataset.app=id;
@@ -151,7 +154,7 @@ function launch(id) {
   grow.onclick=()=>zoom(w);
   w.onpointerdown=()=>{if(!w.classList.contains('active'))raise(w);};
   w.onfocusin=()=>{if(!w.classList.contains('active'))raise(w);};
-  w.task=button(name,icon(picture)+name,()=>w===topWindow()?minimize(w):raise(w));
+  w.task=button(name,icon(picture)+name,()=>w===topWindow()?minimize(w):launch(id));
   $('#tasks').append(w.task);
   openApps.set(id,w);
   area.append(w);
@@ -160,7 +163,7 @@ function launch(id) {
   const x = area.clientWidth, y = area.clientHeight;
   const step = openApps.size % 5 * 18;
   if(id==='workspace') move(w,Math.max(98,x*.115),y*.09);
-  else if(id==='mail') move(w,Math.min(x-w.offsetWidth-32,x*.535),Math.min(y-w.offsetHeight-25,y*.50));
+  else if(id==='mail') move(w,x-w.offsetWidth-Math.max(18,x*.036),Math.min(y-w.offsetHeight-46,y*.51));
   else move(w,(x-w.offsetWidth)/2+step,Math.max(0,(y-w.offsetHeight)/2-36+step));
   const body=w.querySelector('.content');
   if(path) reader(body,w,path);
@@ -172,12 +175,13 @@ function launch(id) {
 }
 function reader(body,w,path) {
   const frame=document.createElement('iframe');
+  frame.className='frame';
   frame.title=apps[w.dataset.app][0];
   frame.src=path+'?desktop=1';
   frame.onload=()=>{
     const page=frame.contentDocument;
     if(!page)return;
-    page.addEventListener('pointerdown',()=>raise(w),true);
+    page.addEventListener('pointerdown',()=>{menu(false);raise(w);},true);
     page.addEventListener('keydown',keys);
     for(const a of page.links) {
       if(a.origin!==location.origin || !a.pathname.endsWith('.html')) {
@@ -368,13 +372,14 @@ document.addEventListener('keydown',keys);
 document.addEventListener('pointerdown',e=>{if(!e.target.closest('#launcher,#menu'))menu(false);});
 window.addEventListener('resize',resize);
 for(const b of document.querySelectorAll('[data-open]'))b.onclick=()=>launch(b.dataset.open);
+$('#current').onclick=()=>topWindow()?minimize(topWindow()):launch('workspace');
 toolbar($('#tools'));
 for(const [id,label] of [['workspace','Workspace'],['mail','Mail'],['archive','Writeups'],['room','Sound'],['memory','Memory ↗']])$('.desktop-icons').append(shortcut(id,label));
 clock();
 setInterval(clock,10000);
 if(!short.matches)launch('mail');
 launch('workspace');
-if(!short.matches)raise(openApps.get('mail'));
+if(!short.matches && area.clientWidth>=1200)raise(openApps.get('mail'));
 const boot=$('#boot');
 function start(){boot.hidden=true;}
 boot.onclick=start;
