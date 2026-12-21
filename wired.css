@@ -54,3 +54,26 @@ nav a,footer a{padding:6px 0}
 .row time{font-size:10px}
 .vertical{font-size:12px}
 }
+
+.skip{position:fixed;top:-10em;left:1em;background:#100e12;padding:1em;z-index:5}
+.skip:focus{top:1em}
+nav button{padding:.35em .8em;color:var(--red)}
+dialog{background:#100e12;color:inherit;border:1px solid #665159;width:min(92vw,510px);max-height:80svh;padding:20px}
+dialog::backdrop{background:#040306de}
+dialog input{flex:1;min-width:0}
+.results a{display:block;padding:10px 6px;border-bottom:1px solid var(--line)}
+.results a:hover,.results a:focus-visible{background:#26161e;color:var(--red)}
+.results{margin:12px 0}
+.contents{border-block:1px solid var(--line);margin:28px 0;padding:14px 0}
+summary{cursor:pointer}
+.article h2{scroll-margin:24px}
+.article h2:target{color:var(--red)}
+.article img{cursor:zoom-in}
+.article pre a{display:block}
+.top{float:right}
+.radio{margin:36px auto;width:min(100%,440px);padding:24px 12px;border-block:1px solid var(--line)}
+.radio output{color:var(--red)}
+#dial{display:block;width:100%;margin:12px 0;accent-color:var(--red);padding:0;height:36px;cursor:pointer}
+.scale{font-size:12px;color:var(--muted);letter-spacing:.08em}
+#message{min-height:3.4em}
+@media(max-width:460px){dialog{padding:12px}dialog button{padding:6px}dialog input{padding:6px;font-size:16px}}

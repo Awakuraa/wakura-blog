@@ -6,8 +6,10 @@
 <title>CTF notebook · Wakura</title>
 <link rel="icon" href="signal.svg">
 <link rel="stylesheet" href="wired.css">
+<script defer src="wired.js"></script>
 </head>
 <body>
+<a class="skip" href="#content">Skip to content</a>
 <header>
 <a class="brand" href="index.html"><span>⟢</span> wakura / wired</a>
 <nav><a href="ctf-list.html">Writeups</a>
@@ -16,7 +18,7 @@
 <a href="dir.html">/etc</a>
 <a href="login.html">Wired Login</a></nav>
 </header>
-<main class="home">
+<main id="content" class="home">
 <section class="hero">
 <video muted playsinline loop preload="none" aria-hidden="true" src="wired.mp4"></video>
 <svg viewBox="0 0 1100 600" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">
@@ -34,19 +36,7 @@
 <button hidden id="motion">Play video</button>
 </section>
 <a class="row" href="ctf1.html"><small>TryHackMe / Linux / Easy</small><strong>BillingV2</strong><time datetime="2025-04-15">15 Apr 2025</time><em>↗</em></a>
-<script>
-const video = document.querySelector('video');
-const toggle = document.querySelector('#motion');
-const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-toggle.hidden = false;
-function play() { video.play().catch(() => { toggle.hidden = !!video.error; }); }
-video.onplaying = () => toggle.textContent = 'Ⅱ Pause video';
-video.onpause = () => toggle.textContent = 'Play video';
-video.onerror = () => toggle.hidden = true;
-toggle.onclick = () => video.paused ? play() : video.pause();
-reduced.onchange = () => { if (reduced.matches) video.pause(); };
-if (!reduced.matches && !navigator.connection?.saveData) play();
-</script>
+
 </main>
 <footer><a href="make%20me%20sad.html">[ The Void ]</a><a href="help.html">Help</a><a href="mailto:wakura@protonmail.com">wakura@protonmail.com</a><small>© A.Wakura</small></footer>
 </body>
