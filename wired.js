@@ -19,8 +19,11 @@ function search() {
     ['Home','index.html'], ['CTF writeups','ctf-list.html'],
     ['BillingV2 · TryHackMe / Easy Linux','ctf1.html'],
     ['About Wakura','about.html'], ['Hardware','hardware.html'],
-    ['/etc · Directory','dir.html'], ['Wired Login','login.html'],
-    ['The Void · Radio','make%20me%20sad.html'], ['Help','help.html']
+    ['/etc · Directory','dir.html'], ['Wired Login · Memory · Local notebook','login.html'],
+    ['The Void · Radio','make%20me%20sad.html'], ['Help','help.html'],
+    ['13 layers · Index','layers.html'], ['NAVI · Listening room','landscape.html'],
+    ['Hidden signal · Puzzle','signal.html'],
+    ['Privacy','privacy.html']
   ];
   const results = panel.querySelector('.results');
   function filter() {

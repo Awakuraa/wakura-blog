@@ -2,29 +2,72 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; connect-src 'none'; base-uri 'none'; object-src 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wired Login · Wakura</title>
 <link rel="icon" href="signal.svg">
-<link rel="stylesheet" href="wired.css">
-<script defer src="wired.js"></script>
+<link rel="stylesheet" href="wired.css?v=memory1">
+<script defer src="wired.js?v=memory1"></script>
+<script type="module" src="vault.js"></script>
 </head>
 <body>
 <a class="skip" href="#content">Skip to content</a>
 <header>
 <a class="brand" href="index.html"><img src="64356843.png" width="38" height="38" alt="">wakura<span> / </span>wired</a>
-<nav><a href="ctf-list.html">Writeups</a>
+<nav><a href="layers.html">Layers</a>
+<a href="ctf-list.html">Writeups</a>
 <a href="about.html">About</a>
 <a href="hardware.html">Hardware</a>
 <a href="dir.html">/etc</a>
 <a href="login.html" aria-current="page">Wired Login</a></nav>
 </header>
-<main id="content" class="">
+<main id="content" class="memory">
 <div class="episode"><i></i> LAYER 06 &nbsp; / &nbsp; KIDS</div>
-<small>Local puzzle</small><h1>Wired Login</h1>
-<p>You are invisible. Five letters connect us. What comes before “Sound for Wired People”?</p>
-<form action="dashboard.html"><label>Signal <input required pattern="[Ww][Ii][Rr][Ee][Dd]" maxlength="5" autocomplete="off" title="Enter the five-letter word before Sound"></label><button>Connect →</button></form>
-<p>No account or password needed. <a href="help.html">Hint</a></p>
+<div class="memory-grid">
+  <figure class="monitor">
+    <img src="navi.jpg" alt="A glowing CRT among tangled cables at night">
+    <figcaption><span>●</span> NAVI &nbsp; / &nbsp; LOCAL MEMORY <a href="landscape.html">Listen ↗</a></figcaption>
+  </figure>
+  <div class="console">
+    <small>Wired login &nbsp; / &nbsp; this browser</small>
+    <h1>Memory<em>.</em></h1>
+    <p id="state" role="status">Opening local storage…</p>
+    <noscript>JavaScript is required to encrypt local notes.</noscript>
+    <form id="gate" hidden autocomplete="off">
+      <label>Local passphrase
+        <input id="phrase" type="password" maxlength="256" autocomplete="off" required aria-describedby="hint">
+      </label>
+      <label id="again" hidden>Confirm passphrase
+        <input id="confirm" type="password" maxlength="256" autocomplete="off">
+      </label>
+      <p class="fine" id="hint"></p>
+      <button class="primary" id="open" type="submit">Unlock</button>
+    </form>
+    <section id="editor" hidden aria-label="Private notebook">
+      <label>My notes
+        <textarea id="note" rows="7" maxlength="32000" autocomplete="off" spellcheck="false" autocorrect="off" autocapitalize="off" placeholder="What should I remember?"></textarea>
+      </label>
+      <div class="actions"><button id="save" class="primary">Save</button><button id="lock">Lock</button></div>
+      <p class="fine">Autosaves here. Locks after five idle minutes. Save before leaving.</p>
+    </section>
+    <p id="error" role="alert"></p>
+    <div class="actions">
+      <button id="export" hidden>Export encrypted file ↓</button>
+      <button id="restore" hidden>Restore a backup</button>
+      <input id="file" type="file" accept=".json,application/json" hidden>
+      <button id="cancel" hidden>Cancel restore</button>
+    </div>
+    <details id="remove" hidden>
+      <summary>Erase this notebook</summary>
+      <p>This deletes the local copy, even if you forgot the passphrase. Export a backup first. Other copies will remain.</p>
+      <label>Type ERASE to confirm <input id="eraseWord" autocomplete="off" maxlength="5"></label>
+      <button id="erase" disabled>Delete permanently</button>
+    </details>
+  </div>
+</div>
+<p class="fine">One encrypted notebook per browser profile. No online account or recovery. Clearing site data or leaving private browsing can erase your notebook. Use a unique phrase and keep a backup. <a href="privacy.html">Privacy &amp; limits</a> · <a href="signal.html">Original puzzle</a></p>
 </main>
-<footer><a href="make%20me%20sad.html">[ The Void ]</a><a href="help.html">Help</a><a href="mailto:wakura@protonmail.com">wakura@protonmail.com</a><small>© A.Wakura</small></footer>
+<footer><a href="make%20me%20sad.html">[ The Void ]</a><a href="help.html">Help</a><a href="privacy.html">Privacy</a><a href="mailto:wakura@protonmail.com">wakura@protonmail.com</a><small>© A.Wakura</small></footer>
 </body>
 </html>

@@ -126,3 +126,71 @@ nav{font-size:12px;gap:4px 13px}
 .cursor{animation:cursor 1.4s steps(1) infinite}
 }
 @keyframes cursor{50%{opacity:0}}
+
+/* Memory, landscape and the layer index */
+[hidden]{display:none!important}
+.home a.episode{width:fit-content;color:inherit}
+.episode [lang]{font-weight:400;border-left:1px solid currentColor;padding-left:12px}
+.controls .headphones{letter-spacing:.08em;background:#110d13e6;color:#ffedf1}
+.controls .headphones:hover{background:#a60e22}
+.memory,.room{width:100%;margin-block:clamp(28px,5vh,64px)}
+.memory-grid{display:grid;grid-template-columns:1.26fr 1fr;gap:clamp(26px,5vw,76px);align-items:center}
+.monitor{margin:0;position:relative}
+.monitor img{width:100%;margin:0}
+.monitor figcaption{font-size:11px;letter-spacing:.12em;padding:12px 0;border-bottom:1px solid var(--line);color:#c4bcbc}
+.monitor figcaption a{float:right}
+.console h1,.listening h1{margin:.12em 0 .25em}
+.console form{display:grid;gap:14px}
+.console label{display:block;font-size:13px;color:#e0d9dd}
+.console input,.console textarea{display:block;padding:12px;width:100%;min-width:0;font:16px/1.45 Consolas,monospace;color:#fff;background:#100e12;border:1px solid #73606c;margin-top:5px;border-radius:0}
+.console textarea{resize:vertical}
+.console .fine{margin:0}
+.fine{color:#cbbfc6;font-size:13px;line-height:1.65}
+.memory>.fine,.room>.fine{margin:32px 0 0;padding-top:16px;border-top:1px solid var(--line);max-width:84ch}
+.primary{border:1px solid #ff8394;background:#ff8394;color:#190811;padding:12px 22px;font-weight:bold}
+.primary:hover{background:#fff0ee;color:#4f0518}
+button:disabled{opacity:.55;cursor:default}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin:12px 0}
+.actions:has(>button:not([hidden])){margin:16px 0}
+.actions button{font-size:14px}
+#error{color:#ff97a8}
+#error:empty,#sound-status:empty{display:none}
+#remove{margin-top:20px;font-size:13px}
+#remove button{margin-top:10px}
+#state{min-height:1.7em}
+.room .listening{isolation:isolate;position:relative;display:grid;align-items:end;min-height:clamp(465px,63vh,760px);padding:6%;overflow:hidden}
+.listening img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 40%;margin:0;z-index:-2}
+.listening:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#09070aeb,transparent 55%),linear-gradient(0deg,#0b060ac9,transparent 48%);z-index:-1}
+.listening small,.listening small span{color:#ffb6bf}
+.listening p{color:#f4e3e3}
+#sound-status{font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.mix{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;padding:24px 0}
+.mix input{width:100%;display:block;accent-color:var(--red);margin:10px 0;padding:0}
+.layer-map{width:min(100%,920px)}
+.layer-map ol{list-style:none;padding:0;margin:32px 0;border-top:1px solid var(--line)}
+.layer-map li a{display:grid;grid-template-columns:40px 1fr auto 18px;gap:14px;align-items:center;border-bottom:1px solid var(--line);padding:13px 10px;color:inherit}
+.layer-map strong{font:normal clamp(23px,3vw,34px)/1.2 Georgia,serif;letter-spacing:-.04em}
+.layer-map li a:hover,.layer-map li a:focus-visible{background:#ff8997;color:#110d12;text-decoration:none}
+.layer-map li a:is(:hover,:focus-visible) :is(small,span){color:inherit}
+.layer-map a[aria-current] strong{font-style:italic}
+.policy p{max-width:72ch}
+@media(min-width:761px) and (max-width:940px){
+  header nav{gap:14px}
+  .memory-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:760px){
+  .memory-grid,.mix{grid-template-columns:1fr}
+  .mix{gap:14px}
+  .monitor img{height:clamp(156px,48vw,265px);object-fit:cover;object-position:50% 42%}
+  .console h1{font-size:50px}
+  .controls{flex-wrap:wrap;gap:4px}
+  .controls .headphones{letter-spacing:0}
+  .layer-map li a{grid-template-columns:22px 1fr 18px;gap:4px 10px}
+  .layer-map li small{grid-column:2;font-size:10px}
+  .layer-map li b{grid-column:3;grid-row:1/3}
+  .listening:before{background:linear-gradient(0deg,#09070af7,transparent 84%)}
+  .listening img{object-position:37% center}
+  .room .listening{min-height:530px}
+  .night .controls{bottom:12px}
+}
+@media(max-width:385px){.controls .headphones{display:none}}
